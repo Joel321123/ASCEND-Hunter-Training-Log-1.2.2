@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>ASCEND — Hunter Training Log</title>
+<meta name="description" content="Diário de treino em modo caçador — Upper/Lower + PPL com metodologia RP (Dr. Mike Israetel)" />
+<meta name="theme-color" content="#0d0f13" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="splashScreen">
+  <div class="splash-ring"><span class="splash-ring-icon">⚔️</span></div>
+  <div class="splash-title">ASCEND<span>.</span></div>
+  <div class="splash-tagline">Sistema do Caçador · Protocolo RP</div>
+  <div class="splash-desc">Upper/Lower + PPL, metodologia do Dr. Mike Israetel, reescrita como dungeons, monstros e progressão de caçador.</div>
+  <div class="splash-cta">Toque para entrar no sistema</div>
+</div>
+
+<header class="app-header">
+  <div class="header-row">
+    <div class="brand">
+      <div class="brand-mark">ASCEND<span>.</span></div>
+    </div>
+    <div class="header-right">
+      <div class="mini-rank" id="miniRank">E</div>
+      <button class="info-btn" id="infoBtn" aria-label="Como usar">i</button>
+    </div>
+  </div>
+  <div class="brand-sub" id="dayFullName">—</div>
+
+  <div class="week-strip" id="weekStrip"></div>
+  <div class="day-strip" id="dayStrip"></div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Monstros derrotados</span>
+      <b id="progressText">0/0</b>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+</header>
+
+<main id="mainContent"></main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="navTreino">
+    <span class="nav-ico">⚔️</span>
+    Dungeon
+  </button>
+  <button class="nav-btn" id="navOverview">
+    <span class="nav-ico">🗺️</span>
+    Mapa
+  </button>
+  <button class="nav-btn" id="navSkills">
+    <span class="nav-ico">🌳</span>
+    Talentos
+  </button>
+  <button class="nav-btn" id="navChar">
+    <span class="nav-ico">🧙</span>
+    Caçador
+  </button>
+</nav>
+
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-sheet">
+    <button class="modal-close" id="infoClose">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title">Como funciona o ASCEND</div>
+    <div class="modal-sub">Upper/Lower + PPL · Metodologia Dr. Mike Israetel (RP)</div>
+
+    <h3>A ideia</h3>
+    <p>Cada dia de treino é uma <strong>dungeon</strong>. Cada exercício é um <strong>monstro</strong> com pontos de vida (HP). Cada série que você registra é um golpe. Zere o HP de todos os monstros e o <strong>chefe da dungeon</strong> aparece — derrote-o e a dungeon é limpa.</p>
+
+    <h3>Séries, reps e RIR continuam reais</h3>
+    <p>Por trás da fantasia, os números são exatamente o plano RP: séries já definidas pela semana do mesociclo, RIR (reps in reserve) mostrado nos pontinhos vermelhos, progressão de carga real.</p>
+
+    <h3>Registrando o golpe</h3>
+    <p>Toque no quadradinho de série e digite o peso usado, em kg — isso já causa dano no monstro. Quando achar que terminou o exercício (mesmo que tenha ajustado séries), toque no ✓ pra confirmar o abate.</p>
+
+    <h3>XP, nível e rank</h3>
+    <p>Cada série registrada dá XP. Derrotar um monstro dá bônus. Limpar a dungeon inteira (derrotar o chefe) dá o maior bônus. Seu <strong>rank de caçador</strong> (E → S) sobe conforme seu nível.</p>
+
+    <h3>Loot</h3>
+    <p>Todo monstro e chefe derrotado dropa um item colecionável (comum, raro ou épico). Veja seu inventário na aba <strong>Caçador</strong>.</p>
+
+    <h3>Dados locais</h3>
+    <p>Tudo — treino, XP, itens — fica salvo <strong>só no seu celular</strong>. Nada é enviado pra servidor nenhum.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bossModal">
+  <div class="modal-sheet boss-sheet">
+    <button class="modal-close" id="bossClose">✕</button>
+    <div class="boss-sheet-inner" id="bossSheetInner"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="rpg-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
